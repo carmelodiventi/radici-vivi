@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radici Vive — Origano Siciliano di Christel Nespola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&family=Caveat:wght@500;600&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --olive-dark:#2B301B;
+    --olive:#3E4526;
+    --sage:#7C8C55;
+    --sage-light:#A9B884;
+    --clay:#C7A876;
+    --clay-dim:#A88752;
+    --paper:#F7F2E4;
+    --paper-2:#EFE6CC;
+    --rust:#A6472E;
+    --ink:#23281A;
+    --line: rgba(247,242,228,0.2);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,video{max-width:100%; display:block;}
+  a{color:inherit;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.7rem;
+    font-weight:600;
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.1rem clamp(1.2rem, 5vw, 3.5rem);
+    background:rgba(43,48,27,0.88);
+    backdrop-filter:blur(8px);
+    color:var(--paper);
+  }
+  .brand{
+    font-family:'Source Serif 4', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.2rem;
+  }
+  nav{display:flex; gap:2rem; align-items:center;}
+  nav a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    text-decoration:none;
+    color:var(--paper);
+    opacity:0.85;
+  }
+  .nav-cta{
+    background:var(--clay);
+    color:var(--olive-dark) !important;
+    padding:0.55rem 1.1rem;
+    border-radius:2px;
+    opacity:1 !important;
+    font-weight:600;
+  }
+  .menu-toggle{display:none; background:none; border:none; color:var(--paper); font-size:1.4rem; cursor:pointer;}
+
+  /* ---------- HERO (video background) ---------- */
+  .hero{
+    min-height:100svh;
+    position:relative;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:7rem clamp(1.2rem, 6vw, 5rem) 4rem;
+    color:var(--paper);
+    overflow:hidden;
+  }
+  .hero-bg{ position:absolute; inset:0; overflow:hidden; }
+  .hero-bg video{
+    width:100%; height:100%; object-fit:cover;
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(43,48,27,0.25) 0%, rgba(35,40,26,0.6) 55%, rgba(30,34,20,0.92) 100%);
+  }
+  .hero-content{ position:relative; z-index:2; }
+  .hero-eyebrow{ color:var(--sage-light); margin-bottom:1.2rem; display:flex; align-items:center; gap:0.7rem; }
+  .hero-eyebrow::before{ content:""; width:26px; height:1px; background:var(--sage-light); display:inline-block; }
+  h1.hero-title{
+    font-family:'Source Serif 4', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(2.6rem, 7vw, 5rem);
+    line-height:1.08;
+    max-width:16ch;
+  }
+  .hero-sub{
+    margin-top:1.4rem;
+    max-width:44ch;
+    font-size:1.05rem;
+    line-height:1.6;
+    color:rgba(247,242,228,0.85);
+  }
+  .hero-actions{ margin-top:2.2rem; display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.76rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    padding:0.95rem 1.6rem;
+    text-decoration:none;
+    display:inline-block;
+    border-radius:2px;
+    transition:transform .18s ease;
+  }
+  .btn-primary{ background:var(--clay); color:var(--olive-dark); font-weight:600; }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid rgba(247,242,228,0.4); color:var(--paper); }
+
+  /* ---------- DEDICATION (full-screen signature section) ---------- */
+  .dedication{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:4rem clamp(1.2rem, 6vw, 5rem);
+    overflow:hidden;
+    background-color:var(--olive-dark);
+  }
+  .dedication-bg{
+    position:absolute; inset:0;
+    background-image:url('images/field-hillside.jpg');
+    background-size:cover;
+    background-position:center 40%;
+    opacity:0.4;
+  }
+  .dedication-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(35,40,26,0.75) 0%, rgba(35,40,26,0.92) 100%);
+  }
+  .dedication-inner{
+    position:relative; z-index:2;
+    max-width:720px;
+    text-align:center;
+  }
+  .dedication-mark{
+    width:34px; height:1px;
+    background:var(--clay);
+    margin:0 auto 1.8rem;
+  }
+  .dedication-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.2em;
+    color:var(--clay);
+    margin-bottom:2rem;
+  }
+  .dedication-quote{
+    font-family:'Caveat', cursive;
+    font-weight:600;
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    line-height:1.4;
+    color:var(--paper);
+  }
+  .dedication-sign{
+    margin-top:2.2rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.74rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:rgba(247,242,228,0.55);
+  }
+
+  .section{ padding:5rem clamp(1.2rem, 6vw, 5rem); }
+  .section-head{ max-width:60ch; margin-bottom:3rem; }
+  .section-head .eyebrow{ color:var(--rust); margin-bottom:0.9rem; display:block; }
+  .section-head h2{
+    font-family:'Source Serif 4', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size:clamp(1.8rem, 3.6vw, 2.6rem);
+    line-height:1.2;
+  }
+
+  .story{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3.5rem;
+    align-items:center;
+    background:var(--olive-dark);
+    color:var(--paper);
+  }
+  .story-img{ border-radius:2px; overflow:hidden; }
+  .story-img img{ width:100%; height:100%; object-fit:cover; aspect-ratio:4/5; }
+  .story-copy .eyebrow{ color:var(--sage-light); margin-bottom:0.9rem; display:block; }
+  .story-copy h2{
+    font-family:'Source Serif 4', serif; font-style:italic; font-weight:500;
+    font-size:clamp(1.8rem, 3.4vw, 2.4rem); line-height:1.2; margin-bottom:1.3rem;
+  }
+  .story-copy p{ font-size:1rem; line-height:1.7; color:rgba(247,242,228,0.82); margin-bottom:1.1rem; max-width:46ch; }
+
+  .product{ background:var(--paper-2); }
+  .product-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:3.5rem; align-items:center; }
+  .product-img{ border-radius:2px; overflow:hidden; }
+  .product-img img{ width:100%; display:block; }
+  .product-list{ margin-top:1.6rem; }
+  .product-item{ display:flex; align-items:baseline; gap:0.5rem; margin-bottom:1.1rem; padding-bottom:1.1rem; border-bottom:1px dotted rgba(35,40,26,0.25); }
+  .product-item .name{ font-family:'Source Serif 4', serif; font-weight:600; font-size:1.1rem; white-space:nowrap; }
+  .product-item .desc{ display:block; font-size:0.85rem; color:#5a5c48; margin-top:0.2rem; font-weight:400; }
+  .product-note{ margin-top:1.8rem; font-size:0.9rem; color:#5a5c48; line-height:1.6; }
+
+  /* ---------- VIDEO SHOWCASE ---------- */
+  .videos{ background:var(--paper); }
+  .video-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+  .video-card{ position:relative; border-radius:2px; overflow:hidden; background:var(--olive-dark); }
+  .video-card video{ width:100%; display:block; aspect-ratio:9/16; object-fit:cover; }
+  .video-card .cap{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:1rem 1.1rem;
+    background:linear-gradient(0deg, rgba(35,40,26,0.85), transparent);
+    color:var(--paper);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  .gallery{ background:var(--paper-2); }
+  .gallery-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem; }
+  .gallery-grid img{ width:100%; height:260px; object-fit:cover; border-radius:2px; }
+
+  .visit{
+    background:var(--olive);
+    color:var(--paper);
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:3rem; align-items:center;
+  }
+  .visit-copy h2{ font-family:'Source Serif 4', serif; font-style:italic; font-weight:500; font-size:clamp(1.9rem,3.8vw,2.6rem); margin-bottom:1.2rem; line-height:1.2; }
+  .visit-copy p{ color:rgba(247,242,228,0.82); line-height:1.65; max-width:44ch; margin-bottom:1rem; }
+  .contact-card{ background:var(--olive-dark); border:1px solid var(--line); padding:2rem; }
+  .contact-card .eyebrow{ color:var(--sage-light); display:block; margin-bottom:1rem; }
+  .contact-row{ display:flex; justify-content:space-between; padding:0.7rem 0; border-bottom:1px solid var(--line); font-family:'JetBrains Mono', monospace; font-size:0.85rem; }
+  .contact-row:last-of-type{ border-bottom:none; }
+  .contact-row a{ color:var(--clay); text-decoration:none; }
+
+  footer{
+    background:var(--olive-dark);
+    color:rgba(247,242,228,0.5);
+    padding:2.2rem clamp(1.2rem, 6vw, 5rem);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem; letter-spacing:0.03em;
+  }
+
+  @media (max-width: 860px){
+    nav{
+      position:fixed; top:64px; left:0; right:0; background:var(--olive-dark);
+      flex-direction:column; align-items:flex-start; padding:1.5rem 1.5rem 2rem; gap:1.2rem;
+      transform:translateY(-130%); transition:transform .25s ease;
+    }
+    nav.open{ transform:translateY(0); }
+    .menu-toggle{ display:block; }
+    .story, .product-grid, .visit{ grid-template-columns:1fr; }
+    .story-img{ order:-1; }
+    .video-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Radici Vive</div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <nav id="nav">
+    <a href="#storia">La Storia</a>
+    <a href="#origano">L'Origano</a>
+    <a href="#contatti">Contatti</a>
+    <a href="tel:+393512475046" class="nav-cta">Ordina Ora</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline poster="images/field-wide.jpg">
+      <source src="videos/hero-loop.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow eyebrow">Azienda Agricola Radici Vive — Sicilia</div>
+    <h1 class="hero-title">Origano che cresce dove sono cresciute le nostre radici.</h1>
+    <p class="hero-sub">
+      Coltivato, raccolto ed essiccato a mano da Christel e Andrea,
+      nella campagna siciliana. Nessun conservante — solo terra, sole e tempo.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:+393512475046" class="btn btn-primary">Chiama per Ordinare</a>
+      <a href="#origano" class="btn btn-ghost">Scopri l'Origano</a>
+    </div>
+  </div>
+</section>
+
+<section class="dedication">
+  <div class="dedication-bg"></div>
+  <div class="dedication-inner">
+    <div class="dedication-mark"></div>
+    <div class="dedication-label">Con Tutto L'Amore</div>
+    <div class="dedication-quote">"Per chi amava la vita, il sorriso e i fiori —<br>le vostre radici vivono in ogni cosa che cresco."</div>
+    <div class="dedication-sign">— dal biglietto che accompagna ogni confezione</div>
+  </div>
+</section>
+
+<section class="story" id="storia">
+  <div class="story-img">
+    <img src="images/plant-top.jpg" alt="Pianta di origano vista dall'alto nei campi di Radici Vive">
+  </div>
+  <div class="story-copy">
+    <span class="eyebrow">La Nostra Storia</span>
+    <h2>Un'azienda di famiglia, un campo alla volta</h2>
+    <p>Radici Vive nasce dal lavoro quotidiano di Andrea Di Venti e Christel Nespola, marito e moglie che coltivano origano nella campagna siciliana con la cura di chi conosce ogni fila del proprio campo.</p>
+    <p>Ogni pianta viene curata a mano, raccolta al momento giusto ed essiccata artigianalmente, senza fretta — per mantenere intatti profumo e sapore dell'origano di Sicilia.</p>
+  </div>
+</section>
+
+<section class="product section" id="origano">
+  <div class="section-head">
+    <span class="eyebrow">Il Prodotto</span>
+    <h2>Origano essiccato, raccolto a mano</h2>
+  </div>
+  <div class="product-grid">
+    <div class="product-img">
+      <img src="images/product-basket.jpg" alt="Confezioni di origano essiccato di Radici Vive">
+    </div>
+    <div>
+      <div class="product-list">
+        <div class="product-item">
+          <span class="name">Origano Secco<span class="desc">Raccolto a mano, essiccato artigianalmente</span></span>
+        </div>
+        <div class="product-item">
+          <span class="name">Produzione Propria<span class="desc">Coltivato nei nostri campi, dalla semina alla confezione</span></span>
+        </div>
+        <div class="product-item">
+          <span class="name">Prodotto Naturale<span class="desc">Senza conservanti — solo origano, sole e cura</span></span>
+        </div>
+      </div>
+      <p class="product-note">Conservare in luogo fresco e asciutto. Disponibile in mazzetti pronti per la cucina o per il regalo — scriveteci o chiamateci per quantità e disponibilità.</p>
+    </div>
+  </div>
+</section>
+
+<section class="videos section">
+  <div class="section-head">
+    <span class="eyebrow">Dal Campo</span>
+    <h2>Guardate come cresce</h2>
+  </div>
+  <div class="video-grid">
+    <div class="video-card">
+      <video controls playsinline poster="images/field-rows.jpg">
+        <source src="videos/campi.mp4" type="video/mp4">
+      </video>
+      <div class="cap">I campi di Radici Vive</div>
+    </div>
+    <div class="video-card">
+      <video controls playsinline poster="images/field-hillside.jpg">
+        <source src="videos/raccolta.mp4" type="video/mp4">
+      </video>
+      <div class="cap">La raccolta</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery section">
+  <div class="section-head">
+    <span class="eyebrow">I Nostri Campi</span>
+    <h2>Dalla terra alla vostra cucina</h2>
+  </div>
+  <div class="gallery-grid">
+    <img src="images/flower-macro.jpg" alt="Fiore di origano in primo piano">
+    <img src="images/field-rows.jpg" alt="File di origano nei campi siciliani">
+    <img src="images/field-hillside.jpg" alt="Campo di origano con le colline siciliane sullo sfondo">
+  </div>
+</section>
+
+<section class="visit section" id="contatti">
+  <div class="visit-copy">
+    <h2>Scrivici o chiamaci</h2>
+    <p>Per ordini, quantità o informazioni sull'origano di Radici Vive, siamo felici di risponderti direttamente.</p>
+  </div>
+  <div class="contact-card">
+    <span class="eyebrow">Azienda Agricola Radici Vive</span>
+    <div class="contact-row"><span>Christel</span><a href="tel:+393512475046">351 247 5046</a></div>
+    <div class="contact-row"><span>Andrea</span><a href="tel:+393500848963">350 084 8963</a></div>
+    <div class="contact-row"><span>Email</span><a href="mailto:nespolachristel86@libero.it">nespolachristel86@libero.it</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>© Azienda Agricola Radici Vive — Christel Nespola</span>
+  <span>Origano siciliano, raccolto a mano</span>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script>
+
+</body>
+</html>
